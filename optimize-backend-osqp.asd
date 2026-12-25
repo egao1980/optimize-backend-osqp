@@ -7,7 +7,12 @@
                (:version "cl-stack-osqp" "1.0.0.0"))
   :serial t
   :pathname "src"
-  :components ((:file "package"))
+  :components ((:file "package")
+               (:file "backend")
+               (:file "conditions")
+               (:file "model")
+               (:file "answer")
+               (:file "solve"))
   :in-order-to ((test-op (test-op "optimize-backend-osqp/tests"))))
 
 (defsystem "optimize-backend-osqp/tests"
