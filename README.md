@@ -90,12 +90,10 @@ Each OSQP run gets as `:max-iter` the smaller of the limit in effect and
 what is left of a budget. OSQP's scaling stays on. A bound of `10^30` or more
 is no bound to OSQP.
 
-OSQP prints nothing of its iteration log unless `:verbose` is among the
-settings. OSQP 1.0.0 still writes the line `Polishing not needed - no active
-set detected at optimal point`, and its `ERROR in …` lines for a setup it
-refuses, to the process's standard output (the C stream, not
-`*standard-output*`), whatever `:verbose` is: a gap of the binding
-`cl-stack-osqp` 1.0.0.0, not worked around here.
+OSQP prints nothing unless `:verbose` is among the settings (cl-stack-osqp
+1.0.0.1; before, a few lines came regardless). With `:verbose` it writes to
+the process's standard output, the C stream: do not use it in a server that
+talks over stdout.
 
 ### The accuracy an answer states
 
